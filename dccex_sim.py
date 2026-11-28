@@ -52,6 +52,8 @@ TURNOUTS = {
     1: {"addr": 25, "sub": 0, "closed": True, "desc": "Yard lead"},
     2: {"addr": 25, "sub": 1, "closed": True, "desc": "Siding"},
     3: {"addr": 25, "sub": 2, "closed": True, "desc": "Engine house"},
+    4: {"addr": 25, "sub": 3, "closed": True, "desc": "Siding west"},
+    5: {"addr": 26, "sub": 0, "closed": True, "desc": "Yard track 2"},
 }
 
 
