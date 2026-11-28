@@ -36,6 +36,12 @@ Commands: `layout/power/set` ON/OFF/JOIN, `layout/turnout/<id>/set` T/C, `layout
 Try it with no layout: run `python ../dccex_sim.py`, a broker (`mosquitto`), the bridge, then
 `mosquitto_sub -v -t 'layout/#'` and `mosquitto_pub -t layout/turnout/2/set -m T`.
 
+## The demo layout: `layout_sim/`
+
+A simulated layout for building and testing nodes with no layout: trains follow the command station
+through the bridge, take the route the turnouts are set for, and the simulator publishes block
+occupancy, speed-trap IR edges and RFID tag reads. See [layout_sim/README.md](layout_sim/README.md).
+
 ## Node: `signal_node/`
 
 An ESP32 signal protecting one turnout, on the onboard RGB LED: red (power off or e-stop), yellow
