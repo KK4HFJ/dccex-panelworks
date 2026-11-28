@@ -1,0 +1,413 @@
+{
+ "name": "DCCEX",
+ "caption": "DCC-EX Command Station - PanelWorks",
+ "width": 900,
+ "height": 635,
+ "code": "DCCEX.py",
+ "objects": {
+  "lblTitle": {
+   "type": "Label",
+   "Caption": "DCC-EX Command Station",
+   "FontSize": 15,
+   "FontBold": true,
+   "Left": 15,
+   "Top": 10,
+   "Width": 400,
+   "Height": 28
+  },
+  "shpLink": {
+   "type": "Shape",
+   "FillColor": "gray",
+   "Left": 430,
+   "Top": 15,
+   "Width": 18,
+   "Height": 18
+  },
+  "lblLink": {
+   "type": "Label",
+   "Caption": "Looking for the command station...",
+   "Left": 454,
+   "Top": 14,
+   "Width": 430,
+   "Height": 20
+  },
+  "fraPower": {
+   "type": "Frame",
+   "Caption": "Track power",
+   "Left": 15,
+   "Top": 45,
+   "Width": 280,
+   "Height": 150
+  },
+  "shpMain": {
+   "type": "Shape",
+   "FillColor": "gray",
+   "Left": 30,
+   "Top": 72,
+   "Width": 22,
+   "Height": 22
+  },
+  "lblMain": {
+   "type": "Label",
+   "Caption": "MAIN off",
+   "FontBold": true,
+   "Left": 58,
+   "Top": 73,
+   "Width": 90,
+   "Height": 20
+  },
+  "shpProg": {
+   "type": "Shape",
+   "FillColor": "gray",
+   "Left": 155,
+   "Top": 72,
+   "Width": 22,
+   "Height": 22
+  },
+  "lblProg": {
+   "type": "Label",
+   "Caption": "PROG off",
+   "FontBold": true,
+   "Left": 183,
+   "Top": 73,
+   "Width": 105,
+   "Height": 20
+  },
+  "cmdPowerOn": {
+   "type": "CommandButton",
+   "Caption": "Power ON",
+   "Left": 30,
+   "Top": 105,
+   "Width": 120,
+   "Height": 32
+  },
+  "cmdPowerOff": {
+   "type": "CommandButton",
+   "Caption": "Power OFF",
+   "Left": 160,
+   "Top": 105,
+   "Width": 120,
+   "Height": 32
+  },
+  "chkJoin": {
+   "type": "CheckBox",
+   "Caption": "Join PROG to MAIN (drive on both)",
+   "Left": 30,
+   "Top": 150,
+   "Width": 250,
+   "Height": 22
+  },
+  "cmdEStop": {
+   "type": "CommandButton",
+   "Caption": "EMERGENCY STOP ALL",
+   "BackColor": "#d62728",
+   "ForeColor": "white",
+   "FontBold": true,
+   "FontSize": 12,
+   "Left": 15,
+   "Top": 203,
+   "Width": 280,
+   "Height": 44
+  },
+  "gauMain": {
+   "type": "Gauge",
+   "Title": "MAIN current",
+   "Units": "mA",
+   "Min": 0,
+   "Max": 5000,
+   "Decimals": 0,
+   "Zones": [
+    "3500 4500 gold",
+    "4500 5000 red"
+   ],
+   "Left": 305,
+   "Top": 45,
+   "Width": 200,
+   "Height": 190
+  },
+  "lblTrip": {
+   "type": "Label",
+   "Caption": "trip --",
+   "Alignment": "Center",
+   "Left": 305,
+   "Top": 236,
+   "Width": 200,
+   "Height": 20
+  },
+  "chtCurrent": {
+   "type": "Chart",
+   "Title": "MAIN current, last 5 minutes",
+   "Units": "mA",
+   "Window": 300,
+   "AutoScale": true,
+   "Left": 515,
+   "Top": 45,
+   "Width": 370,
+   "Height": 210
+  },
+  "fraThr(0)": {
+   "type": "Frame",
+   "Caption": "Throttle A",
+   "Left": 15,
+   "Top": 265,
+   "Width": 430,
+   "Height": 205
+  },
+  "cboLoco(0)": {
+   "type": "ComboBox",
+   "Text": "",
+   "Left": 30,
+   "Top": 290,
+   "Width": 250,
+   "Height": 24
+  },
+  "cmdTake(0)": {
+   "type": "CommandButton",
+   "Caption": "Take loco",
+   "Left": 290,
+   "Top": 288,
+   "Width": 140,
+   "Height": 28
+  },
+  "segSpeed(0)": {
+   "type": "SegmentDisplay",
+   "Style": "LED",
+   "Digits": 3,
+   "Decimals": 0,
+   "Value": "0",
+   "Left": 30,
+   "Top": 325,
+   "Width": 110,
+   "Height": 58
+  },
+  "cmdDir(0)": {
+   "type": "CommandButton",
+   "Caption": "FWD >",
+   "Left": 150,
+   "Top": 325,
+   "Width": 95,
+   "Height": 28
+  },
+  "cmdStop(0)": {
+   "type": "CommandButton",
+   "Caption": "Stop",
+   "Left": 150,
+   "Top": 357,
+   "Width": 95,
+   "Height": 28
+  },
+  "sldSpeed(0)": {
+   "type": "Slider",
+   "Min": 0,
+   "Max": 126,
+   "Value": 0,
+   "LargeChange": 10,
+   "Left": 255,
+   "Top": 320,
+   "Width": 175,
+   "Height": 60
+  },
+  "chkFn(0)": {
+   "type": "CheckBox",
+   "Caption": "F0",
+   "Left": 30,
+   "Top": 390,
+   "Width": 136,
+   "Height": 22
+  },
+  "chkFn(1)": {
+   "type": "CheckBox",
+   "Caption": "F1",
+   "Left": 168,
+   "Top": 390,
+   "Width": 136,
+   "Height": 22
+  },
+  "chkFn(2)": {
+   "type": "CheckBox",
+   "Caption": "F2",
+   "Left": 306,
+   "Top": 390,
+   "Width": 136,
+   "Height": 22
+  },
+  "chkFn(3)": {
+   "type": "CheckBox",
+   "Caption": "F3",
+   "Left": 30,
+   "Top": 414,
+   "Width": 136,
+   "Height": 22
+  },
+  "chkFn(4)": {
+   "type": "CheckBox",
+   "Caption": "F4",
+   "Left": 168,
+   "Top": 414,
+   "Width": 136,
+   "Height": 22
+  },
+  "chkFn(5)": {
+   "type": "CheckBox",
+   "Caption": "F5",
+   "Left": 306,
+   "Top": 414,
+   "Width": 136,
+   "Height": 22
+  },
+  "lblThr(0)": {
+   "type": "Label",
+   "Caption": "no loco",
+   "ForeColor": "gray35",
+   "Left": 30,
+   "Top": 442,
+   "Width": 400,
+   "Height": 20
+  },
+  "fraThr(1)": {
+   "type": "Frame",
+   "Caption": "Throttle B",
+   "Left": 455,
+   "Top": 265,
+   "Width": 430,
+   "Height": 205
+  },
+  "cboLoco(1)": {
+   "type": "ComboBox",
+   "Text": "",
+   "Left": 470,
+   "Top": 290,
+   "Width": 250,
+   "Height": 24
+  },
+  "cmdTake(1)": {
+   "type": "CommandButton",
+   "Caption": "Take loco",
+   "Left": 730,
+   "Top": 288,
+   "Width": 140,
+   "Height": 28
+  },
+  "segSpeed(1)": {
+   "type": "SegmentDisplay",
+   "Style": "LED",
+   "Digits": 3,
+   "Decimals": 0,
+   "Value": "0",
+   "Left": 470,
+   "Top": 325,
+   "Width": 110,
+   "Height": 58
+  },
+  "cmdDir(1)": {
+   "type": "CommandButton",
+   "Caption": "FWD >",
+   "Left": 590,
+   "Top": 325,
+   "Width": 95,
+   "Height": 28
+  },
+  "cmdStop(1)": {
+   "type": "CommandButton",
+   "Caption": "Stop",
+   "Left": 590,
+   "Top": 357,
+   "Width": 95,
+   "Height": 28
+  },
+  "sldSpeed(1)": {
+   "type": "Slider",
+   "Min": 0,
+   "Max": 126,
+   "Value": 0,
+   "LargeChange": 10,
+   "Left": 695,
+   "Top": 320,
+   "Width": 175,
+   "Height": 60
+  },
+  "chkFn(10)": {
+   "type": "CheckBox",
+   "Caption": "F0",
+   "Left": 470,
+   "Top": 390,
+   "Width": 136,
+   "Height": 22
+  },
+  "chkFn(11)": {
+   "type": "CheckBox",
+   "Caption": "F1",
+   "Left": 608,
+   "Top": 390,
+   "Width": 136,
+   "Height": 22
+  },
+  "chkFn(12)": {
+   "type": "CheckBox",
+   "Caption": "F2",
+   "Left": 746,
+   "Top": 390,
+   "Width": 136,
+   "Height": 22
+  },
+  "chkFn(13)": {
+   "type": "CheckBox",
+   "Caption": "F3",
+   "Left": 470,
+   "Top": 414,
+   "Width": 136,
+   "Height": 22
+  },
+  "chkFn(14)": {
+   "type": "CheckBox",
+   "Caption": "F4",
+   "Left": 608,
+   "Top": 414,
+   "Width": 136,
+   "Height": 22
+  },
+  "chkFn(15)": {
+   "type": "CheckBox",
+   "Caption": "F5",
+   "Left": 746,
+   "Top": 414,
+   "Width": 136,
+   "Height": 22
+  },
+  "lblThr(1)": {
+   "type": "Label",
+   "Caption": "no loco",
+   "ForeColor": "gray35",
+   "Left": 470,
+   "Top": 442,
+   "Width": 400,
+   "Height": 20
+  },
+  "picTrack": {
+   "type": "PictureBox",
+   "BackColor": "#20262e",
+   "Left": 15,
+   "Top": 480,
+   "Width": 560,
+   "Height": 140
+  },
+  "lstLog": {
+   "type": "ListBox",
+   "Left": 585,
+   "Top": 480,
+   "Width": 300,
+   "Height": 140
+  },
+  "tmrCurrent": {
+   "type": "Timer",
+   "Interval": 1000,
+   "Enabled": false
+  },
+  "ser1": {
+   "type": "Serial",
+   "Port": "${DCCEX_PORT:-socket://127.0.0.1:2560}",
+   "Settings": "115200,n,8,1",
+   "Terminator": "LF"
+  }
+ }
+}
