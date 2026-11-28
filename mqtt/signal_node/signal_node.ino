@@ -194,13 +194,17 @@ void loop() {
   if (a != published && mqtt.connected()) {
     if (mqtt.publish((base + "/aspect").c_str(), aspectName(a), true)) published = a;
   }
+  // Write the LED only when what it shows changes. Writing a WS2812 on every pass of
+  // loop() (tens of thousands a second) starves the Wi-Fi/TLS interrupts and trips the
+  // interrupt watchdog (found in the hardware test, 28 Nov).
   if (millis() < blinkUntil) {
-    rgb(0, 0, 0);
+    if (shown != -2) rgb(0, 0, 0);
     shown = -2;                   // force a redraw after the blink
   } else if (a == 3) {
     bool on = (millis() / 500) % 2;   // flashing red: no word from the layout
-    rgb(on ? BRIGHT : 0, 0, 0);
-    shown = 3;
+    int want = on ? 30 : 31;          // 30 = lit, 31 = dark
+    if (shown != want) rgb(on ? BRIGHT : 0, 0, 0);
+    shown = want;
   } else if (a != shown) {
     if (a == 0) rgb(BRIGHT, 0, 0);
     else if (a == 1) rgb(BRIGHT, BRIGHT * 5 / 8, 0);
