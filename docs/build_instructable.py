@@ -136,7 +136,7 @@ export DCCEX_PORT=socket://192.168.1.60:2560</pre>
 <p>When the panel connects it sends &lt;JT&gt; to list the turnouts, then &lt;JT 2&gt; for each one, and the station answers with the state and the description from your EXRAIL TURNOUT(...) line: &lt;jT 2 T "Siding"&gt;. Clicking a dot sends &lt;T 2 1&gt; to throw it (0 closes it). The diagram redraws only when the station broadcasts &lt;H 2 1&gt; back, so a turnout thrown from a phone or by an EXRAIL route shows here too.</p>
 <p>To fit your layout, edit the TRACK table at the top of DCCEX.py: the turnout ID, the pixel position of its points, and the end of each leg. Turnouts the station doesn't know about stay grey.</p>
 """),
-    ("Bench Test: an ESP32-S3 Signal That Obeys the Panel", [], """
+    ("Bench Test: an ESP32-S3 Signal That Obeys the Panel", ["s3-signal-yellow.jpg"], """
 <p>Before trusting the panel on a layout, I wanted to see it drive real hardware over a real USB port. An ESP32-S3 can't run DCC-EX as a command station, but it makes a good bench stand-in: the sketch <b>firmware/dccex_s3_test</b> answers the panel's &lt;...&gt; commands exactly like the station does, and shows the result on the board's onboard RGB LED as a railroad signal protecting turnout 2, the siding switch:</p>
 <ul>
 <li><b>Red</b>: stop. MAIN track power is off, or Emergency Stop All was pressed (it stays red until a throttle moves again).</li>
@@ -145,7 +145,7 @@ export DCCEX_PORT=socket://192.168.1.60:2560</pre>
 <li>A short dark blink whenever a turnout command is accepted.</li>
 </ul>
 <p>To try it, open the sketch in the Arduino IDE, choose <b>ESP32S3 Dev Module</b>, set <b>USB CDC On Boot: Enabled</b>, and check RGB_PIN at the top (48 on most DevKitC-1 boards, 38 on the v1.1). Upload it (if the board doesn't answer afterwards, press its RESET button once: some S3 boards stay in the bootloader after an upload), set DCCEX_PORT to the S3's COM port, and start the panel. The status line reads BENCH-TEST, the signal is red, and Power ON turns it green. Click turnout 2 on the track diagram and it goes yellow.</p>
-<p>The S3 makes no DCC track signal, so nothing on the rails will move. It proves the panel, the serial link and the command parsing on real hardware.</p>
+<p>The photo is my S3 showing yellow after I threw turnout 2 from the panel (the phone camera washes the yellow out; by eye it's clearly amber). I ran the whole sequence on Windows 11: red at start, green at Power ON, yellow and back to green on turnout 2, red on Emergency Stop All, green again when a throttle moved, red at Power OFF. Unplugging the S3 turns the panel's link lamp red, and plugging it back in reconnects in under a second.</p><p>The S3 makes no DCC track signal, so nothing on the rails will move. It proves the panel, the serial link and the command parsing on real hardware.</p>
 """),
     ("Going Further", [], f"""
 <ul>
@@ -155,7 +155,7 @@ export DCCEX_PORT=socket://192.168.1.60:2560</pre>
 <li><b>Logging:</b> add a Data control and log the MAIN current once a minute to see which loco is the power hog.</li>
 <li><b>A real lineside signal:</b> an ESP32 can join the station's Wi-Fi on port 2560, listen for the &lt;H 2 1&gt; broadcasts, and drive a signal head on the layout, using the same parsing as the bench sketch.</li><li><b>Make it a program:</b> File → Make EXE packages the panel as one file that runs without Python installed.</li>
 </ul>
-<p><b>What I tested:</b> I ran the panel against the simulator and checked every button, slider, function key, turnout and readout through PanelWorks' MCP server. The simulator's replies follow the CommandStation-EX 5.x source, but the panel hasn't been run on a real station yet. If yours answers differently, tell me in the comments or open an issue.</p>
+<p><b>What I tested:</b> every button, slider, function key, turnout and readout, against the simulator and over real USB against the ESP32-S3 bench board (Windows 11, ESP32 Arduino core 3.3.12, PanelWorks 1.0.0 from PyPI), driven through PanelWorks' MCP server. Both answer in the formats of the CommandStation-EX 5.x source. I haven't run it against a full EX-CommandStation on track yet; if yours answers differently, tell me in the comments or open an issue.</p>
 <p>All the code, the simulator and these screenshots are MIT-licensed on GitHub: <a href="{REPO}">{REPO}</a>. DCC-EX is its own open-source project, and this panel isn't affiliated with it.</p>
 <p>73, Steve KK4HFJ</p>
 """),
