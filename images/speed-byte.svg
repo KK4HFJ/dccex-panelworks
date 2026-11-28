@@ -1,0 +1,18 @@
+<svg xml:space="preserve" xmlns="http://www.w3.org/2000/svg" width="1200" height="800" viewBox="0 0 1200 800" font-family="DejaVu Sans, Arial, sans-serif">
+<rect width="1200" height="800" fill="#f6f7f9"/>
+<text x="600" y="62" font-size="42" font-weight="bold" text-anchor="middle" fill="#1d2733">Reading the &lt;l&gt; reply</text>
+<text x="600" y="150" font-size="56" text-anchor="middle" fill="#1d2733" font-family="DejaVu Sans Mono, monospace">&lt;l 3 0 184 1&gt;</text>
+<text x="390" y="215" font-size="24" text-anchor="middle" fill="#1f77b4">cab</text>
+<text x="510" y="215" font-size="24" text-anchor="middle" fill="#666">slot</text>
+<text x="660" y="215" font-size="24" text-anchor="middle" fill="#d62728">speed byte</text>
+<text x="800" y="215" font-size="24" text-anchor="middle" fill="#2ca02c">functions</text>
+<text x="80" y="300" font-size="32" font-weight="bold" fill="#d62728">Speed byte 184 = 1011 1000 binary</text>
+<rect x="80" y="330" width="120" height="90" fill="#d62728"/><text x="140" y="390" font-size="44" text-anchor="middle" fill="#fff">1</text>
+<rect x="210" y="330" width="560" height="90" fill="#ffd8d8"/><text x="490" y="390" font-size="44" text-anchor="middle" fill="#1d2733" font-family="DejaVu Sans Mono, monospace">011 1000 = 56</text>
+<text x="140" y="460" font-size="24" text-anchor="middle" fill="#1d2733">bit 7: forward</text>
+<text x="490" y="460" font-size="24" text-anchor="middle" fill="#1d2733">DCC speed step</text>
+<text x="80" y="530" font-size="28" fill="#1d2733">0 = stop  ·  1 = EMERGENCY stop  ·  2-127 = speed 1-126</text>
+<text x="80" y="575" font-size="28" fill="#1d2733">so 56 means speed 55, the number you sent in &lt;t 3 55 1&gt;</text>
+<text x="80" y="660" font-size="32" font-weight="bold" fill="#2ca02c">Functions 1 = binary 1: F0 (headlight) on</text>
+<text x="80" y="710" font-size="28" fill="#1d2733">bit n is Fn:  17 = 1 + 16 = F0 and F4 on</text>
+</svg>
