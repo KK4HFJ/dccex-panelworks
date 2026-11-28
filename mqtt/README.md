@@ -44,4 +44,4 @@ hear the layout. It reports `layout/node/<name>/status`, `/aspect` and `/diag` (
 uptime, free heap, Wi-Fi signal). Copy `secrets.example.h` to `secrets.h`; needs the PubSubClient
 library.
 
-Status: bridge tested against the simulator and a local mosquitto; node not yet tested on hardware.
+Status: tested 28 Nov on an ESP32-S3 DevKitC-1 (core 3.3.12) against the bridge and the simulator, over TLS on a Pi broker with separate bridge and node logins: every aspect, the blink, e-stop, and flashing red when the bridge stops.
