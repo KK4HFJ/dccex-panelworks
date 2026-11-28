@@ -144,7 +144,7 @@ export DCCEX_PORT=socket://192.168.1.60:2560</pre>
 <li><b>Green</b>: clear. Power is on and turnout 2 is closed.</li>
 <li>A short dark blink whenever a turnout command is accepted.</li>
 </ul>
-<p>To try it, open the sketch in the Arduino IDE, choose <b>ESP32S3 Dev Module</b>, set <b>USB CDC On Boot: Enabled</b>, and check RGB_PIN at the top (48 on most DevKitC-1 boards, 38 on the v1.1). Upload it, set DCCEX_PORT to the S3's COM port, and start the panel. The status line reads BENCH-TEST, the signal is red, and Power ON turns it green. Click turnout 2 on the track diagram and it goes yellow.</p>
+<p>To try it, open the sketch in the Arduino IDE, choose <b>ESP32S3 Dev Module</b>, set <b>USB CDC On Boot: Enabled</b>, and check RGB_PIN at the top (48 on most DevKitC-1 boards, 38 on the v1.1). Upload it (if the board doesn't answer afterwards, press its RESET button once: some S3 boards stay in the bootloader after an upload), set DCCEX_PORT to the S3's COM port, and start the panel. The status line reads BENCH-TEST, the signal is red, and Power ON turns it green. Click turnout 2 on the track diagram and it goes yellow.</p>
 <p>The S3 makes no DCC track signal, so nothing on the rails will move. It proves the panel, the serial link and the command parsing on real hardware.</p>
 """),
     ("Going Further", [], f"""
