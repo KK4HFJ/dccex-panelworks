@@ -65,7 +65,7 @@ The **Serial** control (`ser1`, in the tray) opens `${DCCEX_PORT:-socket://127.0
 
 | Panel sends | Station answers (to every connected client) |
 |---|---|
-| `<s>` | `<iDCC-EX V-5.x.x / MEGA / EX8874 G-...>` |
+| `<s>` | `<iDCC-EX V-5.x.x / MEGA / EX8874 G-...>`, then the power state and `<H id state>` per turnout (how the panel resyncs after a reconnect) |
 | `<1>` `<0>` `<1 JOIN>` | `<p1 A>` `<p1 B>` `<p1>` `<p1 MAIN>` `<p1 PROG>` / `<p0>` / `<p1 JOIN>` |
 | `<t 3 55 1>` (cab, speed 0-126 or -1, 1 = forward) | `<l 3 0 184 1>` (cab, slot, speed byte, function map) |
 | `<F 3 0 1>` (cab, function, on/off) | `<l 3 0 184 1>` |
@@ -94,10 +94,13 @@ The panel works with either of DCC-EX's recommended command stations, over USB o
 
 ## What was tested
 
-The panel was run and every button, slider, function key, turnout and readout was checked through its MCP
-server against `dccex_sim.py`, whose replies follow the CommandStation-EX 5.x source (`DCCEXParser.cpp`,
-`CommandDistributor.cpp`, `TrackManager.cpp`). It has **not** yet been run against a real EX-CommandStation;
-please open an issue if your station answers differently.
+Every button, slider, function key, turnout and readout was checked through the panel's MCP server, against
+`dccex_sim.py` and over real USB against the ESP32-S3 bench sketch (Windows 11, ESP32 Arduino core 3.3.12,
+PanelWorks 1.0.0 from PyPI). Both follow the CommandStation-EX 5.x source (`DCCEXParser.cpp`,
+`CommandDistributor.cpp`, `TrackManager.cpp`). It has **not** yet been run against a full EX-CommandStation on
+track; please open an issue if your station answers differently.
+
+![The S3 bench board showing yellow](images/s3-signal-yellow.jpg)
 
 ## License
 
