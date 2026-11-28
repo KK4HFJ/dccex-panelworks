@@ -17,6 +17,8 @@ and no extra Python libraries:
 
 ![The panel running](images/panel-running.png)
 
+Full step-by-step tutorial on Instructables: **[DCC-EX Command Station Desk Panel: Throttles, Turnouts and Track Current With PanelWorks](https://www.instructables.com/DCC-EX-Command-Station-Desk-Panel-Throttles-Turnou/)**
+
 ## What's here
 
 | File | What it is |
