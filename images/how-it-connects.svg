@@ -11,8 +11,8 @@
 <!-- CS -->
 <rect x="790" y="130" width="370" height="250" rx="18" fill="#ffffff" stroke="#2ca02c" stroke-width="5"/>
 <text x="975" y="180" font-size="29" font-weight="bold" text-anchor="middle" fill="#2ca02c">EX-CommandStation</text>
-<text x="975" y="225" font-size="26" text-anchor="middle" fill="#333">Arduino Mega + motor</text>
-<text x="975" y="260" font-size="26" text-anchor="middle" fill="#333">shield (or ESP32)</text>
+<text x="975" y="225" font-size="26" text-anchor="middle" fill="#333">Mega or ESP32 with a</text>
+<text x="975" y="260" font-size="26" text-anchor="middle" fill="#333">motor shield</text>
 <text x="975" y="300" font-size="22" text-anchor="middle" fill="#666">DCC-EX firmware 5.x</text>
 <text x="975" y="335" font-size="22" text-anchor="middle" fill="#666">Wi-Fi: TCP port 2560</text>
 <!-- links -->
