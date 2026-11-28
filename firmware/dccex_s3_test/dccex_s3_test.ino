@@ -129,7 +129,11 @@ void command(char *body) {
   // "1 MAIN", "JT 2", "t 3 55 1": the opcode is the first character, the rest are parameters
   int n = tokens(body + 1, tok, 8);
   if (op == 's') {
-    reply("<iDCC-EX V-5.6.6 / ESP32-S3 / BENCH-TEST G-s3test>\n<# 8>\n");
+    // Like CommandStation-EX: version, power state, then every turnout's state, so a
+    // panel that reconnects after this board resets picks up the real state.
+    reply("<iDCC-EX V-5.6.6 / ESP32-S3 / BENCH-TEST G-s3test>\n");
+    sendPower();
+    for (int i = 0; i < nTurnouts; i++) reply("<H %d %d>\n", turnouts[i].id, turnouts[i].closed ? 0 : 1);
   } else if (op == '1' || op == '0') {
     bool on = op == '1';
     if (n == 0) { powerA = powerB = on; joined = false; }
