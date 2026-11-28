@@ -1,25 +1,29 @@
-// dccex_s3_test: an ESP32-S3 that answers the panel like an EX-CommandStation, over USB.
+// dccex_s3_test: an ESP32-S3 that answers the panel like an EX-CommandStation, over USB,
+// and shows the result on its onboard RGB LED as a railroad signal.
 //
 // This is a bench stand-in for testing DCCEX.json on real hardware and a real serial port.
-// It is NOT a command station: it makes no DCC track signal. It speaks the same native
-// <...> commands, in the same reply formats as CommandStation-EX 5.x (the subset the panel
-// uses), and shows what happened on an LED:
+// It is NOT a command station (DCC-EX runs on a Mega or an ESP32-WROOM-32, not an S3) and it
+// makes no DCC track signal. It speaks the same native <...> commands, in the same reply
+// formats as CommandStation-EX 5.x (the subset the panel uses), and the signal shows what
+// the "station" did with them. It protects the switch at turnout 2 (Siding):
 //
-//   LED on      = track power on AND cab 3's F0 (headlight) on
-//   LED flashes = twice when a turnout is thrown, once when it is closed
-//   LED off     = power off, or F0 off, or after <!> (emergency stop keeps F0 but you'll see
-//                 the panel show E-STOP)
+//   RED     = stop: MAIN track power off, or Emergency Stop All (<!>) until a throttle moves
+//   YELLOW  = turnout 2 thrown: route diverging into the siding
+//   GREEN   = clear: power on, turnout 2 closed
+//   one dark blink = any turnout command was accepted
 //
-// Board: any ESP32-S3 dev board. Arduino IDE / arduino-cli settings:
+// Optional: a plain LED + 330 ohm resistor on LED_PIN follows cab 3's F0 (headlight).
+//
+// Board: ESP32-S3 dev board with a WS2812 RGB LED (GPIO 48 on most DevKitC-1 boards,
+// GPIO 38 on DevKitC-1 v1.1; check yours). Arduino IDE / arduino-cli settings:
 //   Board "ESP32S3 Dev Module", USB CDC On Boot: Enabled (so Serial is the native USB port).
-// LED: by default an LED + 330 ohm resistor from GPIO 2 to GND. To use the board's own
-// RGB LED instead, set RGB_PIN to its GPIO (48 on most DevKitC-1 boards, 38 on v1.1).
 //
 // Panel: set DCCEX_PORT to the S3's port (COM5, /dev/ttyACM0) and run
 //   python -m panelworks DCCEX.json --mcp none
 
-#define LED_PIN 2        // plain LED; -1 to disable
-#define RGB_PIN -1       // onboard WS2812 (48 or 38); -1 to disable
+#define RGB_PIN 48       // onboard WS2812; 38 on DevKitC-1 v1.1
+#define LED_PIN -1       // optional headlight LED for cab 3 F0; -1 = none
+#define SIGNAL_TURNOUT 2 // the turnout the signal protects
 #define TRIP_MA 5000
 
 struct Loco { int cab; int code; unsigned long fn; int actual; };
@@ -37,8 +41,7 @@ bool powerA = false, powerB = false, joined = false;
 char buf[96];
 int blen = 0;
 bool inCmd = false;
-int flashes = 0;
-unsigned long flashAt = 0;
+unsigned long blinkUntil = 0;
 
 void reply(const char *fmt, ...) {
   char out[160];
@@ -49,14 +52,11 @@ void reply(const char *fmt, ...) {
   Serial.print(out);
 }
 
-void setLed(bool on) {
-  if (LED_PIN >= 0) digitalWrite(LED_PIN, on ? HIGH : LOW);
-#if RGB_PIN >= 0
+void rgb(int r, int g, int b) {
 #if ESP_ARDUINO_VERSION_MAJOR >= 3
-  rgbLedWrite(RGB_PIN, on ? 40 : 0, on ? 40 : 0, on ? 30 : 0);
+  rgbLedWrite(RGB_PIN, r, g, b);
 #else
-  neopixelWrite(RGB_PIN, on ? 40 : 0, on ? 40 : 0, on ? 30 : 0);
-#endif
+  neopixelWrite(RGB_PIN, r, g, b);
 #endif
 }
 
@@ -70,6 +70,15 @@ Loco *findLoco(int cab, bool create) {
 bool headlightWanted() {
   Loco *l = findLoco(3, false);
   return powerA && l && (l->fn & 1);
+}
+
+// 0 = red, 1 = yellow, 2 = green
+int aspect() {
+  if (!powerA) return 0;
+  for (int i = 0; i < nLocos; i++) if ((locos[i].code & 0x7F) == 1) return 0;   // e-stopped
+  for (int i = 0; i < nTurnouts; i++)
+    if (turnouts[i].id == SIGNAL_TURNOUT && !turnouts[i].closed) return 1;
+  return 2;
 }
 
 void sendLoco(Loco *l) { reply("<l %d 0 %d %lu>\n", l->cab, l->code, l->fn); }
@@ -179,9 +188,7 @@ void command(char *body) {
     else if (!strcmp(tok[1], "1") || !strcmp(tok[1], "T")) close = false;
     else { reply("<X>\n"); return; }
     t->closed = close;
-    flashes = close ? 2 : 4;   // half-periods: 1 blink closed, 2 blinks thrown
-    flashAt = millis();
-    setLed(!headlightWanted());
+    blinkUntil = millis() + 200;   // a short dark blink: "command accepted"
     reply("<H %d %d>\n", t->id, close ? 0 : 1);
   } else if (op == 'J' && n >= 1) {
     char what = tok[0][0];
@@ -200,7 +207,7 @@ void command(char *body) {
       reply("<jT %s X>\n", tok[1]);
     } else if (what == 'R') {
       if (n == 1) reply("<jR 3>\n");
-      else if (atoi(tok[1]) == 3) reply("<jR 3 \"S3 bench LED\" \"Headlight/Bell/*Whistle\">\n");
+      else if (atoi(tok[1]) == 3) reply("<jR 3 \"S3 signal test\" \"Headlight/Bell/*Whistle\">\n");
       else reply("<jR %s \"\" \"\">\n", tok[1]);
     } else if (what == 'I') {
       reply("<jI %d %d>\n", trackMa(true), trackMa(false));
@@ -217,7 +224,7 @@ void command(char *body) {
 void setup() {
   Serial.begin(115200);
   if (LED_PIN >= 0) pinMode(LED_PIN, OUTPUT);
-  setLed(false);
+  rgb(40, 0, 0);
 }
 
 void loop() {
@@ -245,15 +252,15 @@ void loop() {
     }
   }
 
-  // LED: turnout flashes take priority, then the headlight state
-  if (flashes > 0) {
-    // each blink is 150 ms opposite to the headlight, then 150 ms back
-    if (millis() - flashAt >= 150) {
-      flashAt = millis();
-      flashes--;
-      setLed(flashes % 2 ? !headlightWanted() : headlightWanted());
-    }
-  } else {
-    setLed(headlightWanted());
+  // Signal: update only when the aspect changes (WS2812 writes take time)
+  static int shown = -1;
+  int want = millis() < blinkUntil ? 3 : aspect();
+  if (want != shown) {
+    shown = want;
+    if (want == 0) rgb(40, 0, 0);
+    else if (want == 1) rgb(40, 25, 0);
+    else if (want == 2) rgb(0, 40, 0);
+    else rgb(0, 0, 0);
   }
+  if (LED_PIN >= 0) digitalWrite(LED_PIN, headlightWanted() ? HIGH : LOW);
 }
