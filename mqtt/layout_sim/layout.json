@@ -1,0 +1,295 @@
+{
+  "name": "Connected Layout demo loop",
+  "scale": 87,
+  "units": "inches along the track (HO, roughly a 4 x 8 ft table)",
+  "segments": {
+    "B1": {
+      "block": "B1",
+      "length": 48,
+      "a": [
+        "T4",
+        "closed"
+      ],
+      "b": [
+        "T2",
+        "closed"
+      ],
+      "desc": "Main at the station"
+    },
+    "B5": {
+      "block": "B5",
+      "length": 54,
+      "a": [
+        "T4",
+        "thrown"
+      ],
+      "b": [
+        "T2",
+        "thrown"
+      ],
+      "desc": "Passing siding"
+    },
+    "B2": {
+      "block": "B2",
+      "length": 72,
+      "a": [
+        "T2",
+        "points"
+      ],
+      "b": [
+        "T1",
+        "points"
+      ],
+      "desc": "East curve and speed trap"
+    },
+    "B3": {
+      "block": "B3",
+      "length": 60,
+      "a": [
+        "T1",
+        "closed"
+      ],
+      "b": [
+        "joint",
+        "B4"
+      ],
+      "desc": "North main"
+    },
+    "B4": {
+      "block": "B4",
+      "length": 72,
+      "a": [
+        "joint",
+        "B3"
+      ],
+      "b": [
+        "T4",
+        "points"
+      ],
+      "desc": "West curve and grade crossing X1"
+    },
+    "B6": {
+      "block": "B6",
+      "length": 16,
+      "a": [
+        "T1",
+        "thrown"
+      ],
+      "b": [
+        "T3",
+        "points"
+      ],
+      "desc": "Yard lead"
+    },
+    "L1": {
+      "block": "B6",
+      "length": 6,
+      "a": [
+        "T3",
+        "closed"
+      ],
+      "b": [
+        "T5",
+        "points"
+      ],
+      "desc": "Yard lead, T3 to T5"
+    },
+    "Y1": {
+      "block": "Y1",
+      "length": 36,
+      "a": [
+        "T5",
+        "closed"
+      ],
+      "b": [
+        "end"
+      ],
+      "desc": "Yard track 1"
+    },
+    "Y2": {
+      "block": "Y2",
+      "length": 30,
+      "a": [
+        "T5",
+        "thrown"
+      ],
+      "b": [
+        "end"
+      ],
+      "desc": "Yard track 2"
+    },
+    "ET": {
+      "block": "ET",
+      "length": 30,
+      "a": [
+        "T3",
+        "thrown"
+      ],
+      "b": [
+        "end"
+      ],
+      "desc": "Engine track to the turntable"
+    }
+  },
+  "turnouts": {
+    "T1": {
+      "id": 1,
+      "desc": "Yard lead"
+    },
+    "T2": {
+      "id": 2,
+      "desc": "Siding east"
+    },
+    "T3": {
+      "id": 3,
+      "desc": "Engine house"
+    },
+    "T4": {
+      "id": 4,
+      "desc": "Siding west"
+    },
+    "T5": {
+      "id": 5,
+      "desc": "Yard track 2"
+    }
+  },
+  "ir_sensors": {
+    "trapB": {
+      "segment": "B2",
+      "at": 30,
+      "desc": "Speed trap, sensor B (south)"
+    },
+    "trapA": {
+      "segment": "B2",
+      "at": 54,
+      "desc": "Speed trap, sensor A (north)"
+    }
+  },
+  "rfid_readers": {
+    "trap": {
+      "segment": "B2",
+      "at": 42,
+      "desc": "Speed trap reader, between the IR sensors"
+    },
+    "manifest": {
+      "segment": "B6",
+      "at": 8,
+      "desc": "Yard lead manifest reader"
+    }
+  },
+  "features": {
+    "X1": {
+      "type": "crossing",
+      "segment": "B4",
+      "at": 36,
+      "desc": "Main Street grade crossing, west"
+    },
+    "X2": {
+      "type": "crossing",
+      "segment": "B2",
+      "at": 18,
+      "desc": "Main Street grade crossing, east"
+    },
+    "station": {
+      "type": "station",
+      "segment": "B1",
+      "at": 24
+    },
+    "S1": {
+      "type": "signal",
+      "turnout": "T2",
+      "leg": "closed",
+      "desc": "Main, east end, facing west"
+    },
+    "S2": {
+      "type": "signal",
+      "turnout": "T2",
+      "leg": "thrown",
+      "desc": "Siding, east end, facing west"
+    },
+    "S3": {
+      "type": "signal",
+      "turnout": "T4",
+      "leg": "closed",
+      "desc": "Main, west end, facing east"
+    },
+    "S4": {
+      "type": "signal",
+      "turnout": "T4",
+      "leg": "thrown",
+      "desc": "Siding, west end, facing east"
+    }
+  },
+  "trains": {
+    "freight": {
+      "cab": 1225,
+      "name": "BNSF 1225 GP38-2",
+      "top_mph": 65,
+      "start": {
+        "segment": "B1",
+        "at": 40,
+        "facing": "b"
+      },
+      "consist": [
+        {
+          "type": "loco",
+          "length": 7.5,
+          "tag": "04A1225B"
+        },
+        {
+          "type": "boxcar",
+          "length": 6.5,
+          "tag": "04C10001",
+          "car": "ATSF 12345"
+        },
+        {
+          "type": "hopper",
+          "length": 6.0,
+          "tag": "04C10002",
+          "car": "BN 440210"
+        },
+        {
+          "type": "tank",
+          "length": 6.0,
+          "tag": "04C10003",
+          "car": "UTLX 70511"
+        },
+        {
+          "type": "caboose",
+          "length": 5.0,
+          "tag": "04C10004",
+          "car": "BN 12569"
+        }
+      ]
+    },
+    "passenger": {
+      "cab": 3,
+      "name": "SP 4449 GS-4",
+      "top_mph": 80,
+      "start": {
+        "segment": "Y1",
+        "at": 4,
+        "facing": "a"
+      },
+      "consist": [
+        {
+          "type": "loco",
+          "length": 13.0,
+          "tag": "04A00003"
+        },
+        {
+          "type": "coach",
+          "length": 9.0,
+          "tag": "04C20001",
+          "car": "SP 2404"
+        },
+        {
+          "type": "coach",
+          "length": 9.0,
+          "tag": "04C20002",
+          "car": "SP 2405"
+        }
+      ]
+    }
+  }
+}
