@@ -24,6 +24,7 @@ and no extra Python libraries:
 | `DCCEX.json` | The form: controls and their properties (open it in the PanelWorks designer) |
 | `DCCEX.py` | The event procedures: link, power, throttles, functions, current, turnouts |
 | `dccex_sim.py` | A pretend EX-CommandStation on TCP port 2560 (same commands, same reply formats) |
+| `firmware/dccex_s3_test/` | ESP32-S3 bench stand-in: answers the panel over USB and shows the result on its RGB LED as a signal |
 | `images/` | Screenshots and diagrams |
 | `docs/` | The Instructable text and the script that builds it |
 
@@ -79,6 +80,17 @@ The **Serial** control (`ser1`, in the tray) opens `${DCCEX_PORT:-socket://127.0
 The panel never sets a lamp, slider or turnout because you clicked it. It sends the command and waits for the
 station's broadcast, so what you see is what the station reports, and a phone running Engine Driver on the
 same station moves this panel too.
+
+## Mega or ESP32?
+
+The panel works with either of DCC-EX's recommended command stations, over USB or Wi-Fi:
+
+- **Arduino Mega 2560**: DCC-EX's stable, best-supported platform; shields plug straight on; Wi-Fi needs an add-on board.
+- **ESP32-WROOM-32** (e.g. WeMos D1 R32): Wi-Fi built in and cheaper; the 3.3 V board needs a few motor-shield jumper changes (see DCC-EX's ESP32 page). DCC-EX doesn't support the S2/S3/C3 as command stations.
+
+## Bench test: an ESP32-S3 signal
+
+`firmware/dccex_s3_test/dccex_s3_test.ino` makes an ESP32-S3 answer the panel's commands over native USB, like a station, and shows the result on its onboard RGB LED as a signal protecting turnout 2: **red** = power off or emergency stop, **yellow** = turnout 2 thrown, **green** = clear; a short dark blink when a turnout command is accepted. It makes no DCC track signal. Arduino settings: *ESP32S3 Dev Module*, *USB CDC On Boot: Enabled*, `RGB_PIN` 48 (38 on DevKitC-1 v1.1). Then set `DCCEX_PORT` to the S3's port and run the panel.
 
 ## What was tested
 
