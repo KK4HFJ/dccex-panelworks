@@ -1,0 +1,123 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 700" width="1100" height="700" font-family="Helvetica, Arial, sans-serif">
+  <rect width="1100" height="700" fill="#f7f5ef"/>
+  <text x="550" y="34" text-anchor="middle" font-size="22" font-weight="bold" fill="#222">Demo layout: "Connected Layout" loop </text>
+  <text x="550" y="56" text-anchor="middle" font-size="13" fill="#555">Virtual, driven by the layout simulator · HO · roughly 4 x 8 ft · blocks in colour, turnouts T1–T5 (DCC-EX IDs)</text>
+
+  <!-- road and town (left) -->
+  <rect x="30" y="345" width="1040" height="34" fill="#cfcac0"/>
+  <line x1="30" y1="362" x2="1070" y2="362" stroke="#fff" stroke-width="2" stroke-dasharray="14 10"/>
+  <text x="40" y="398" font-size="12" fill="#666">Main Street</text>
+
+  <!-- blocks: main loop -->
+  <g fill="none" stroke-width="9" stroke-linecap="round">
+    <!-- B1 bottom main between T4 (west) and T2 (east) -->
+    <path d="M330 600 L770 600" stroke="#3b82c4"/>
+    <!-- B2 east: T2 round the east curve, speed trap, up to T1 area -->
+    <path d="M770 600 L850 600 A130 130 0 0 0 980 470 L980 250 A130 130 0 0 0 850 120 L780 120" stroke="#e0832b"/>
+    <!-- B3 top main: from east end over T1 to west curve start -->
+    <path d="M780 120 L250 120" stroke="#5aa64a"/>
+    <!-- B4 west curve down through the grade crossing to T4 -->
+    <path d="M250 120 A130 130 0 0 0 120 250 L120 470 A130 130 0 0 0 250 600 L330 600" stroke="#9b59b6"/>
+    <!-- B5 passing siding -->
+    <path d="M330 600 L380 650 L720 650 L770 600" stroke="#d4a017"/>
+    <!-- B6 yard lead from T1 into the loop -->
+    <path d="M700 120 L640 190 L560 190" stroke="#888"/>
+    <!-- Y1, Y2 yard tracks -->
+    <path d="M560 190 L330 190" stroke="#b5651d"/>
+    <path d="M560 190 L530 226 L370 226" stroke="#c0392b"/>
+    <!-- engine house lead to turntable -->
+    <path d="M640 190 L600 298 L462 298" stroke="#16a085"/>
+  </g>
+  <!-- rails hint -->
+  <g fill="none" stroke="#fff" stroke-width="1.2" opacity=".8">
+    <path d="M330 600 L770 600"/><path d="M780 120 L250 120"/>
+  </g>
+
+  <!-- turntable + engine house -->
+  <circle cx="422" cy="298" r="40" fill="#e8e2d4" stroke="#555" stroke-width="2"/>
+  <line x1="384" y1="298" x2="460" y2="298" stroke="#16a085" stroke-width="7"/>
+  <rect x="272" y="272" width="80" height="56" fill="#d9cbb0" stroke="#666"/>
+  <line x1="352" y1="288" x2="380" y2="292" stroke="#16a085" stroke-width="5"/>
+  <line x1="352" y1="312" x2="380" y2="308" stroke="#16a085" stroke-width="5"/>
+  <text x="312" y="297" text-anchor="middle" font-size="11" fill="#333">Engine</text>
+  <text x="312" y="310" text-anchor="middle" font-size="11" fill="#333">house</text>
+  <text x="472" y="320" font-size="12" fill="#333">Turntable (ch 15)</text>
+
+  <!-- station + town -->
+  <rect x="440" y="668" width="220" height="18" fill="#bbb" stroke="#777"/>
+  <text x="550" y="681" text-anchor="middle" font-size="11" fill="#222">Station platform</text>
+  <rect x="470" y="440" width="70" height="45" fill="#d9cbb0" stroke="#666"/>
+  <text x="505" y="467" text-anchor="middle" font-size="11">Depot</text>
+  <rect x="560" y="430" width="50" height="55" fill="#e3d3c3" stroke="#666"/>
+  <rect x="625" y="445" width="60" height="40" fill="#e3d3c3" stroke="#666"/>
+  <text x="620" y="505" text-anchor="middle" font-size="11" fill="#555">Town: building lights (ch 11)</text>
+  <!-- street lights -->
+  <g fill="#f1c40f" stroke="#7a6a00">
+    <circle cx="200" cy="338" r="5"/><circle cx="420" cy="338" r="5"/><circle cx="640" cy="338" r="5"/><circle cx="860" cy="338" r="5"/>
+  </g>
+  <text x="660" y="332" font-size="11" fill="#7a6a00">street lights, dusk to dawn on the fast clock</text>
+
+  <!-- grade crossings where Main Street crosses the loop -->
+  <g>
+    <rect x="104" y="342" width="32" height="40" fill="none" stroke="#c0392b" stroke-width="3"/>
+    <rect x="964" y="342" width="32" height="40" fill="none" stroke="#c0392b" stroke-width="3"/>
+    <text x="150" y="420" font-size="12" fill="#c0392b">Grade crossing X1</text>
+    <text x="150" y="434" font-size="11" fill="#c0392b">flashers + gates + bell (ch 10)</text>
+    <text x="950" y="420" text-anchor="end" font-size="12" fill="#c0392b">Grade crossing X2</text>
+  </g>
+
+  <!-- speed trap on the east side -->
+  <g>
+    <line x1="960" y1="215" x2="1000" y2="215" stroke="#000" stroke-width="3"/>
+    <line x1="960" y1="275" x2="1000" y2="275" stroke="#000" stroke-width="3"/>
+    <rect x="1004" y="236" width="16" height="18" fill="#c0392b"/>
+    <text x="1012" y="205" text-anchor="middle" font-size="11">IR A</text>
+    <text x="1012" y="292" text-anchor="middle" font-size="11">IR B</text>
+    <text x="1028" y="250" font-size="11">RFID</text>
+    <text x="1060" y="320" text-anchor="end" font-size="12" font-weight="bold">Speed trap (ch 12)</text>
+    <text x="1060" y="334" text-anchor="end" font-size="11">24 in, speedo1</text>
+  </g>
+  <!-- manifest reader on the yard lead -->
+  <rect x="652" y="146" width="16" height="16" fill="#c0392b" transform="rotate(40 660 154)"/>
+  <text x="690" y="170" font-size="11" fill="#c0392b">RFID manifest reader (ch 13)</text>
+
+  <!-- turnouts -->
+  <g font-size="13" font-weight="bold" fill="#000">
+    <circle cx="700" cy="120" r="7" fill="#fff" stroke="#000" stroke-width="2"/><text x="700" y="102" text-anchor="middle">T1</text>
+    <circle cx="770" cy="600" r="7" fill="#fff" stroke="#000" stroke-width="2"/><text x="782" y="590">T2</text>
+    <circle cx="640" cy="190" r="7" fill="#fff" stroke="#000" stroke-width="2"/><text x="650" y="215">T3</text>
+    <circle cx="330" cy="600" r="7" fill="#fff" stroke="#000" stroke-width="2"/><text x="300" y="590">T4</text>
+    <circle cx="560" cy="190" r="7" fill="#fff" stroke="#000" stroke-width="2"/><text x="560" y="178" text-anchor="middle">T5</text>
+  </g>
+
+  <!-- signals at both ends of the siding -->
+  <g>
+    <g transform="translate(810,575)"><rect x="-6" y="-14" width="12" height="28" rx="4" fill="#222"/><circle cy="-6" r="3.5" fill="#e74c3c"/><circle cy="6" r="3.5" fill="#2ecc71"/></g>
+    <g transform="translate(810,675)"><rect x="-6" y="-14" width="12" height="28" rx="4" fill="#222"/><circle cy="-6" r="3.5" fill="#e74c3c"/><circle cy="6" r="3.5" fill="#2ecc71"/></g>
+    <g transform="translate(290,575)"><rect x="-6" y="-14" width="12" height="28" rx="4" fill="#222"/><circle cy="-6" r="3.5" fill="#e74c3c"/><circle cy="6" r="3.5" fill="#2ecc71"/></g>
+    <g transform="translate(290,675)"><rect x="-6" y="-14" width="12" height="28" rx="4" fill="#222"/><circle cy="-6" r="3.5" fill="#e74c3c"/><circle cy="6" r="3.5" fill="#2ecc71"/></g>
+    <text x="830" y="672" font-size="11">Signals S1–S4 at both ends</text>
+    <text x="830" y="686" font-size="11">of the siding (ch 8)</text>
+  </g>
+
+  <!-- block labels -->
+  <g font-size="13" font-weight="bold">
+    <text x="550" y="590" text-anchor="middle" fill="#3b82c4">B1 main / station</text>
+    <text x="550" y="640" text-anchor="middle" fill="#d4a017">B5 passing siding</text>
+    <text x="955" y="540" text-anchor="end" fill="#e0832b">B2 east</text>
+    <text x="450" y="110" text-anchor="middle" fill="#5aa64a">B3 north main</text>
+    <text x="140" y="200" fill="#9b59b6">B4 west</text>
+    <text x="440" y="182" text-anchor="middle" fill="#b5651d">Y1 yard</text>
+    <text x="440" y="218" text-anchor="middle" fill="#c0392b">Y2 yard</text>
+    <text x="655" y="150" text-anchor="end" fill="#888">B6 yard lead</text>
+  </g>
+
+  <!-- turnout legend -->
+  <g font-size="11" fill="#333">
+    <text x="700" y="245">T1 yard lead · T2 siding east · T3 engine house</text>
+    <text x="700" y="259">(IDs 1–3, as in dccex_sim.py today)</text>
+    <text x="700" y="273">T4 siding west · T5 yard track 2 (new IDs 4, 5)</text>
+  </g>
+  <!-- sound -->
+  <text x="550" y="520" text-anchor="middle" font-size="11" fill="#555">Sound scenes: station announcements, crossing bell, yard ambience (ch 14)</text>
+</svg>
