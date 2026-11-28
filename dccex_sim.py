@@ -4,7 +4,7 @@ It listens on TCP port 2560, the port a real EX-CommandStation's Wi-Fi uses, and
 the same native <...> commands (the subset this panel uses), in the same formats as
 CommandStation-EX 5.x (DCCEXParser.cpp, CommandDistributor.cpp, TrackManager.cpp):
 
-    <s>              -> <iDCC-EX V-5.6.6 / MEGA / EX8874 G-sim>  then <# n>
+    <s>              -> <iDCC-EX V-5.6.6 / MEGA / EX8874 G-sim>, the power state, <H id state> per turnout
     <1> <0> <1 MAIN> <0 PROG> <1 JOIN>
                      -> broadcast <p1 A> <p1 B> ... <p1> / <p0> / <p1 MAIN> <p1 PROG> <p1 JOIN>
     <t cab>          -> <l cab slot speedByte functionMap>   (or <l cab -1 128 0> if unknown)
@@ -109,7 +109,11 @@ def command(conn, body):
         return
     op, args = p[0][0], ([p[0][1:]] if len(p[0]) > 1 else []) + p[1:]
     if op == "s":
-        send(conn, "<iDCC-EX V-5.6.6 / MEGA / EX8874 G-sim>\n<# 50>\n")
+        # Like CommandStation-EX: version, then the power state (to everyone),
+        # then every turnout's state. <s> is DCC-EX's only "get power status" command.
+        send(conn, "<iDCC-EX V-5.6.6 / MEGA / EX8874 G-sim>\n")
+        broadcast_power()
+        send(conn, "".join(f"<H {i} {0 if t['closed'] else 1}>\n" for i, t in TURNOUTS.items()))
     elif op in "10":
         on = op == "1"
         if not args:
