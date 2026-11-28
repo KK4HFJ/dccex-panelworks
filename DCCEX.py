@@ -29,6 +29,7 @@ quiet = False                   # True while code sets controls (they fire event
 last_sent = [0.0] * THROTTLES   # rate-limit for slider drags
 power = {"A": False, "B": False}
 joined = False
+station_seen = False             # the station has answered <s> since the port opened
 
 # The track diagram, in picTrack's pixels. Each turnout: the points, and the end of each leg.
 TRACK = {
@@ -79,13 +80,17 @@ def Form_Load(f):
 def ser1_Connected(f):
     f.shpLink.FillColor = "gold"
     f.lblLink.Caption = f"Port open ({f.ser1.DeviceName}), asking the station..."
+    global station_seen
+    station_seen = False
     # A USB Mega resets when the port opens and takes a few seconds to boot,
-    # so ask now and again shortly; whichever answer comes first wins.
-    for delay in (0.3, 4.0):
-        threading.Timer(delay, f.post, args=(hello, f)).start()
+    # so ask now, and again in 4 s if it hasn't answered yet.
+    threading.Timer(0.3, f.post, args=(hello, f)).start()
+    threading.Timer(4.0, f.post, args=(hello, f, True)).start()
 
 
-def hello(f):
+def hello(f, only_if_silent=False):
+    if only_if_silent and station_seen:
+        return
     for cmd in ("<s>", "<JG>", "<JR>", "<JT>"):
         send(f, cmd)
     for c in cab:                    # after a reconnect, ask where our locos are
@@ -102,11 +107,15 @@ def ser1_Disconnected(f):
 
 
 def ser1_Error(f, message):
+    # The label gets a plain-English reason; the full system message goes to the log.
     f.shpLink.FillColor = "red"
-    if "refused" in message.lower() or "10061" in message:
+    m = message.lower()
+    if "refused" in m or "10061" in m:
         f.lblLink.Caption = "No command station at that address yet - retrying..."
+    elif "cannot find" in m or "no such file" in m or "could not open" in m:
+        f.lblLink.Caption = "Command station not plugged in - retrying..."
     else:
-        f.lblLink.Caption = message[-70:]
+        f.lblLink.Caption = "Lost the command station - retrying..."
     log(f, message[:90])
 
 
@@ -132,6 +141,8 @@ def reply(f, body):
     parts = rest.split()
 
     if body.startswith("iDCC-EX"):                            # <iDCC-EX V-5.x.x / MEGA / EX8874 G-...>
+        global station_seen
+        station_seen = True
         f.shpLink.FillColor = "lime green"
         f.lblLink.Caption = body[1:]
         log(f, body[1:])
