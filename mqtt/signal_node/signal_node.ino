@@ -171,7 +171,7 @@ void setup() {
 }
 
 void loop() {
-  static unsigned long lastTry = 0;
+  static unsigned long lastTry = 0, lostAt = 0;
   static int shown = -1;
   static int published = -1;
 
@@ -187,6 +187,16 @@ void loop() {
     if (mqtt.connected() && millis() - lastDiag >= 60000) {
       lastDiag = millis();
       publishDiag();
+    }
+    lostAt = 0;
+  } else {
+    // ESP32 core 3.x doesn't always rejoin by itself after a drop (e.g. reason 8, when the
+    // access point changes channel), so after 15 s without Wi-Fi, ask it to.
+    if (!lostAt) lostAt = millis();
+    else if (millis() - lostAt > 15000) {
+      Serial.println("Wi-Fi lost for 15 s: reconnecting");
+      WiFi.reconnect();
+      lostAt = millis();
     }
   }
 
