@@ -163,6 +163,21 @@
       "segment": "B2",
       "at": 54,
       "desc": "Speed trap, sensor A (north)"
+    },
+    "X1a": {
+      "segment": "B3",
+      "at": 10,
+      "desc": "Crossing X1 approach, north side (a)"
+    },
+    "X1i": {
+      "segment": "B4",
+      "at": 36,
+      "desc": "Crossing X1 island, at Main Street"
+    },
+    "X1b": {
+      "segment": "B4",
+      "at": 68,
+      "desc": "Crossing X1 approach, south side (b), before T4"
     }
   },
   "rfid_readers": {
