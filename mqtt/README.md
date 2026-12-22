@@ -20,7 +20,7 @@ python dccex_mqtt_bridge.py
 
 | Topic (retained unless noted) | Payload |
 |---|---|
-| `layout/bridge/status` | `online` / `offline` (Last Will) |
+| `layout/bridge/status` | `online` / `offline` (Last Will). `online` means the command station is answering too |
 | `layout/cs/info` | `DCC-EX V-5.6.6 / MEGA / EX8874 G-...` |
 | `layout/power/main`, `.../prog`, `.../join` | `ON` / `OFF` |
 | `layout/turnout/<id>` | `C` / `T` |
@@ -35,6 +35,8 @@ Commands: `layout/power/set` ON/OFF/JOIN, `layout/turnout/<id>/set` T/C, `layout
 
 Try it with no layout: run `python ../dccex_sim.py`, a broker (`mosquitto`), the bridge, then
 `mosquitto_sub -v -t 'layout/#'` and `mosquitto_pub -t layout/turnout/2/set -m T`.
+
+Tests, with no broker or station needed: `python test_bridge.py`.
 
 ## The demo layout: `layout_sim/`
 
