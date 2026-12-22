@@ -8,7 +8,7 @@
 //   YELLOW         the protected turnout is thrown (route diverging)
 //   GREEN          power on, turnout closed: clear
 //   dark blink     the protected turnout just changed
-//   flashing RED   no word from the layout: Wi-Fi, broker or bridge is down
+//   flashing RED   no word from the layout: Wi-Fi, broker, bridge or command station is down
 //
 // Subscribes:  layout/power/main, layout/turnout/<SIGNAL_TURNOUT>, layout/loco/+,
 //              layout/bridge/status

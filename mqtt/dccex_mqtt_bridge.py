@@ -8,7 +8,8 @@ the layout subscribe to the topics they care about and never talk to the station
 Topics (prefix "layout", change with LAYOUT_PREFIX). State is retained, so a node that
 boots late gets the current state at once:
 
-  layout/bridge/status          online / offline (Last Will)
+  layout/bridge/status          online / offline (Last Will). Online means the bridge is
+                                running AND the command station is answering it
   layout/cs/info                DCC-EX V-5.6.6 / MEGA / EX8874 G-...
   layout/power/main             ON / OFF          (also .../prog, .../join)
   layout/turnout/<id>           C / T             (closed / thrown)
@@ -54,10 +55,12 @@ MQ_PORT = int(os.environ.get("PW_MQTT_PORT", "8883" if MQ_CA else "1883"))
 MQ_USER = os.environ.get("PW_MQTT_USER", "")
 MQ_PASS = os.environ.get("PW_MQTT_PASS", "")
 CURRENT_EVERY = 2.0          # seconds between <JI> polls
+SILENT_AFTER = 10.0          # no answer from the station for this long: treat the link as lost
 MAX_FN = 28
 
 lock = threading.Lock()
 link = None                  # the open serial/socket link to the station
+station_up = False           # the station has answered on the present link
 power = {"A": None, "B": None, "join": None}
 locos = {}                   # cab -> (speed_byte, functions)
 last = {}                    # topic -> last payload published (publish only on change)
@@ -89,12 +92,24 @@ def pub(topic, payload, retain=True, force=False):
     mq.publish(topic, payload, qos=0, retain=retain)
 
 
+def station(up):
+    """The command station started or stopped answering: say so on bridge/status.
+
+    The retained power, turnout and loco topics are only as good as the station behind them,
+    so a node that trusts them must hear "offline" when the station goes, not just the bridge.
+    """
+    global station_up
+    if up != station_up:
+        station_up = up
+        mq.publish(t("bridge", "status"), "online" if up else "offline", qos=1, retain=True)
+
+
 def on_connect(client, userdata, flags, reason, props):
     if reason.is_failure:
         log("MQTT refused:", reason)
         return
     log(f"MQTT connected to {MQ_HOST}:{MQ_PORT}")
-    client.publish(t("bridge", "status"), "online", qos=1, retain=True)
+    client.publish(t("bridge", "status"), "online" if station_up else "offline", qos=1, retain=True)
     for sub in ("power/set", "turnout/+/set", "loco/+/set", "loco/+/+/set", "estop/set"):
         client.subscribe(t(sub))
     last.clear()                       # republish everything on a (re)connect
@@ -122,6 +137,8 @@ def on_message(client, userdata, msg):
                 send(f"<t {cab} 0 {direction(cab)}>")
             else:
                 j = json.loads(body)
+                if not isinstance(j, dict):
+                    raise ValueError('expected {"speed":40,"dir":"F"}, STOP or ESTOP')
                 speed = max(-1, min(126, int(j.get("speed", 0))))
                 d = j.get("dir")
                 fwd = direction(cab) if d is None else (1 if str(d).upper().startswith("F") else 0)
@@ -132,7 +149,8 @@ def on_message(client, userdata, msg):
                 send(f"<F {int(parts[1])} {n} {1 if up in ('1', 'ON', 'TRUE') else 0}>")
         elif parts == ["estop", "set"]:
             send("<!>")
-    except (ValueError, json.JSONDecodeError) as e:
+    except (ValueError, TypeError, OverflowError) as e:
+        # Anything raised past here would end paho's network thread, and the bridge would go deaf.
         log(f"ignored {msg.topic} {body!r}: {e}")
 
 
@@ -234,6 +252,7 @@ def station_loop():
         for cmd in ["<s>", "<JT>"] + [f"<t {c}>" for c in locos]:
             send(cmd)
         next_poll = 0
+        heard = time.monotonic()
         try:
             while True:
                 if time.time() >= next_poll:
@@ -241,7 +260,12 @@ def station_loop():
                     send("<JI>")
                 data = s.read(512)          # returns b"" on timeout; raises when the link drops
                 if not data:
+                    # A station that loses power doesn't close a Wi-Fi link, so silence counts too:
+                    # it answers every <JI>.
+                    if time.monotonic() - heard > SILENT_AFTER:
+                        raise OSError(f"no answer for {SILENT_AFTER:g} s")
                     continue
+                heard = time.monotonic()
                 buf += data.decode(errors="replace")
                 while True:
                     m = re.search(r"<([^<>]*)>", buf)
@@ -250,10 +274,13 @@ def station_loop():
                         break
                     buf = buf[m.end():]
                     reply(m.group(1).strip())
+                    station(True)
         except (OSError, serial.SerialException) as e:
             log("command station link lost:", str(e)[:80])
         with lock:
             link = None
+        station(False)
+        buf = ""
         try:
             s.close()
         except Exception:
